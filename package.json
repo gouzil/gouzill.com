@@ -13,5 +13,8 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "gray-matter": "^4.0.3",
     "vitepress": "^1.6.4"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
