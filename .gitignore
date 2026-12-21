@@ -1,8 +1,14 @@
 .DS_Store
 Thumbs.db
-db.json
 *.log
 node_modules/
-public/
-.deploy*/
-.history/
+
+# Generated VitePress output and indexes
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/generated/
+docs/public/atom.xml
+docs/public/sitemap.xml
+.playwright-mcp/
+
+docs/public/feed-assets/
