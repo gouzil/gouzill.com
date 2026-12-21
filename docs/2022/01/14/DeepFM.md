@@ -33,12 +33,12 @@ cover: 'https://picx1.zhimg.com/v2-57e5694bf343136ca3bc5586964ae901_1440w.jpg'
 
 据统计，2019年全国广告市场总体规模达8674.28亿元，较上年增长了8.54%（见图1），占国民生产总值（GDP）的0.88%。如今广告成为各短视频平台最重要的收入来源。
 
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/a4782019f01e4e26b18203ad8eec5bb08987b2b0280d4c6b89f828b3e67a1693' width=600></center><center>图1.2009—2019中国广告经营额</center> 
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/a4782019f01e4e26b18203ad8eec5bb08987b2b0280d4c6b89f828b3e67a1693' width=600></div><div class="article-image-center">图1.2009—2019中国广告经营额</div>
 
 针对短视频、搜索、资讯等场景，应用飞桨[PaddleRec](https://github.com/PaddlePaddle/PaddleRec/tree/master)的推荐算法技术，对召回数据进行排序最终展现给用户，最大限度吸引用户、留存用户、增加用户粘性、提高用户转化率。
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/eca0f4b4282c4b68bfd3b0a75af3335fb2ade2854352496590c603cb256ce8f7' width=600></center>
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/3955d77f23a046079d7fc06906522ea721c4e914c4694f6d812d4df01ae26b00' width=600></center>
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/4117c0da3f0140e591f514586a436196083315a0361c4ad68253fff7d5cd1239' width=600></center>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/eca0f4b4282c4b68bfd3b0a75af3335fb2ade2854352496590c603cb256ce8f7' width=600></div>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/3955d77f23a046079d7fc06906522ea721c4e914c4694f6d812d4df01ae26b00' width=600></div>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/4117c0da3f0140e591f514586a436196083315a0361c4ad68253fff7d5cd1239' width=600></div>
 
 <br/>
 
@@ -63,7 +63,7 @@ cover: 'https://picx1.zhimg.com/v2-57e5694bf343136ca3bc5586964ae901_1440w.jpg'
 
 参考下图
 
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/59921e93ded243289498638e8d94de4341a0a70b082b4310aa7f5695f3a92cbc' width=600></center>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/59921e93ded243289498638e8d94de4341a0a70b082b4310aa7f5695f3a92cbc' width=600></div>
 
 #### 个性化推荐:
 
@@ -77,7 +77,7 @@ cover: 'https://picx1.zhimg.com/v2-57e5694bf343136ca3bc5586964ae901_1440w.jpg'
 
 参考下图
 
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/475bff5dc11a401c8771f410bd995ee1e35a3505029f453c8d3e68064fdf42ce' width=600></center>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/475bff5dc11a401c8771f410bd995ee1e35a3505029f453c8d3e68064fdf42ce' width=600></div>
 
 #### 推荐系统大致流程:
  
@@ -91,7 +91,7 @@ cover: 'https://picx1.zhimg.com/v2-57e5694bf343136ca3bc5586964ae901_1440w.jpg'
 
 参考下图
 
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/c7a51220180547a6812586383fdfb8679469323f4de54a6ba76257c72667459c' width=600></center>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/c7a51220180547a6812586383fdfb8679469323f4de54a6ba76257c72667459c' width=600></div>
 
 #### 方案难点
 
@@ -100,11 +100,11 @@ cover: 'https://picx1.zhimg.com/v2-57e5694bf343136ca3bc5586964ae901_1440w.jpg'
 * **推理召回率：** 根据用户的行为进行分析生成候选，再进行排序，最后呈现给用户。 
 * **在离线一致性：** 如下图
 
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/05fd30f0305049b58ae1ce7e5c0d3ce754fe4f4aae324780a2a020662a002aca' width=600></center>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/05fd30f0305049b58ae1ce7e5c0d3ce754fe4f4aae324780a2a020662a002aca' width=600></div>
 
 #### **模型介绍**
 
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/641e6babf15741768a3abb6444045126b93d9985d4a84e269632e918e12b7775' width=600></center>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/641e6babf15741768a3abb6444045126b93d9985d4a84e269632e918e12b7775' width=600></div>
 
 其实DeepFM就是把Wide&Deep模型的wide部分改为了FM。
 
@@ -125,7 +125,7 @@ cover: 'https://picx1.zhimg.com/v2-57e5694bf343136ca3bc5586964ae901_1440w.jpg'
  * Hidden Layer：该模块主要是应用DNN模型结构，提取深层次的特征信息；
  
  * 输出层（Output Units）：对FM Layer和Hidden Layer的结果进行Sigmoid操作，得出最终的结果。表达式：
- <img src="http://latex.codecogs.com/gif.latex?\hat{y}=sigmoid(y_{FM}+y_{DNN})"/>
+ <img src="https://latex.codecogs.com/svg.image?%5Chat%7By%7D%3Dsigmoid(y_%7BFM%7D%2By_%7BDNN%7D)"/>
 
 
 其中$𝑦_{𝐹𝑀}$是FM模型的输出，而$𝑦_{𝐷𝑁𝑁}$是DNN的输出。
@@ -300,7 +300,7 @@ cd ~/
 
 本项目采用DeepFM作为点击率的模型，模型训练需要经过如下环节：
 
-<center><img src='https://ai-studio-static-online.cdn.bcebos.com/8d7f8d05693444ca995c6dfa3577c88825ce0d8fa5664da095b3852173d1c92c' width=600></center>
+<div class="article-image-center"><img src='https://ai-studio-static-online.cdn.bcebos.com/8d7f8d05693444ca995c6dfa3577c88825ce0d8fa5664da095b3852173d1c92c' width=600></div>
 
 [自定义数据集及Reader](https://github.com/PaddlePaddle/PaddleRec/blob/master/doc/custom_reader.md)、[自定义模型](https://github.com/PaddlePaddle/PaddleRec/blob/master/doc/model_develop.md)、[yaml文件配置](https://github.com/PaddlePaddle/PaddleRec/blob/master/doc/yaml.md)
 
