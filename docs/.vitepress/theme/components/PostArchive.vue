@@ -1,11 +1,13 @@
 <script setup>
 import { computed } from 'vue'
+import { useData } from 'vitepress'
 import posts from '../../generated/posts.json'
 import SiteAside from './SiteAside.vue'
-const visible = posts.filter((item) => !item.hidden)
+const { params } = useData()
+const visible = computed(() => posts.filter((item) => !item.hidden && (!params.value?.year || item.dateLabel.startsWith(params.value.month ? `${params.value.year}-${params.value.month}` : params.value.year))))
 const years = computed(() => {
   const grouped = new Map()
-  for (const post of visible) {
+  for (const post of visible.value) {
     const year = post.dateLabel.slice(0, 4)
     if (!grouped.has(year)) grouped.set(year, [])
     grouped.get(year).push(post)

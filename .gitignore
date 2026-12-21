@@ -10,5 +10,6 @@ docs/.vitepress/generated/
 docs/public/atom.xml
 docs/public/sitemap.xml
 .playwright-mcp/
+.codegraph/
 
 docs/public/feed-assets/

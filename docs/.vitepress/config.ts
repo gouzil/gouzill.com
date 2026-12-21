@@ -17,6 +17,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '归档', link: '/archive' },
       { text: '标签', link: '/tags' },
+      { text: '分类', link: '/categories/' },
       { text: '关于', link: '/about/' },
       { text: 'RSS', link: '/atom.xml' },
     ],

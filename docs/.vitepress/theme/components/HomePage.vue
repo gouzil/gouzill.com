@@ -25,7 +25,7 @@ const fallbackCover = 'https://fastly.jsdelivr.net/gh/jerryc127/CDN@latest/cover
                 <span class="post-meta-separator" aria-hidden="true">|</span>
                 <template v-for="(category, index) in post.categories" :key="category">
                   <i v-if="index" class="fa-solid fa-angle-right post-meta-between" aria-hidden="true"></i>
-                  <i class="fa-solid fa-inbox" aria-hidden="true"></i> {{ category }}
+                  <i class="fa-solid fa-inbox" aria-hidden="true"></i> <a :href="`/categories/#${encodeURIComponent(post.categories.slice(0, index + 1).join('/'))}`">{{ category }}</a>
                 </template>
               </span>
               <span v-if="post.tags.length" class="post-meta-group">

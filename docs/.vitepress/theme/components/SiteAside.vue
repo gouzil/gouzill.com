@@ -32,7 +32,7 @@ const archives = computed(() => {
       <div class="author-stats">
         <a href="/archive"><span>文章</span><strong>{{ visible.length }}</strong></a>
         <a href="/tags"><span>标签</span><strong>{{ tags.length }}</strong></a>
-        <a href="/tags"><span>分类</span><strong>{{ categories.length }}</strong></a>
+        <a href="/categories/"><span>分类</span><strong>{{ categories.length }}</strong></a>
       </div>
       <a class="follow-button" :href="siteConfig.site.followUrl" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i>&nbsp; {{ siteConfig.site.followText }}</a>
       <div class="author-links">
@@ -46,7 +46,7 @@ const archives = computed(() => {
     </section>
     <section class="aside-list-card">
       <h3><i class="fa-solid fa-folder-open"></i> 分类</h3>
-      <a v-for="[category, count] in categories" :key="category" href="/tags">{{ category }} <span>{{ count }}</span></a>
+      <a v-for="[category, count] in categories" :key="category" :href="`/categories/#${encodeURIComponent(category)}`">{{ category }} <span>{{ count }}</span></a>
     </section>
     <section class="aside-list-card tag-cloud">
       <h3><i class="fa-solid fa-tags"></i> 标签</h3>

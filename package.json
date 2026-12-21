@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev docs",
+    "dev": "npm run content:generate && vitepress dev docs",
     "build": "npm run content:generate && vitepress build docs",
     "content:generate": "node scripts/generate-content.mjs",
     "preview": "vitepress preview docs"

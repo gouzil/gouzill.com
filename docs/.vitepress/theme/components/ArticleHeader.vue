@@ -17,7 +17,7 @@ const categories = computed(() => Array.isArray(frontmatter.value.categories) ? 
     <h1>{{ frontmatter.title }}</h1>
     <div class="article-meta">
       <time :datetime="String(frontmatter.date)">{{ dateLabel }}</time>
-      <span v-if="categories.length">分类：{{ categories.join(' / ') }}</span>
+      <span v-if="categories.length">分类：<template v-for="(category, index) in categories" :key="index"><span v-if="index"> / </span><a :href="`/categories/#${encodeURIComponent(categories.slice(0, index + 1).join('/'))}`">{{ category }}</a></template></span>
       <span v-if="tags.length" class="article-tags">
         标签：<a v-for="tag in tags" :key="tag" :href="`/tags#${encodeURIComponent(tag)}`">{{ tag }}</a>
       </span>

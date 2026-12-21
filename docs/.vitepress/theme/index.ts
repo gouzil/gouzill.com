@@ -3,6 +3,7 @@ import PostArchive from './components/PostArchive.vue'
 import TagIndex from './components/TagIndex.vue'
 import HomePage from './components/HomePage.vue'
 import TagPage from './components/TagPage.vue'
+import CategoryPage from './components/CategoryPage.vue'
 import Layout from './Layout.vue'
 import '@fortawesome/fontawesome-free/css/all.min.css'
 import './custom.css'
@@ -24,5 +25,6 @@ export default {
     app.component('TagIndex', TagIndex)
     app.component('HomePage', HomePage)
     app.component('TagPage', TagPage)
+    app.component('CategoryPage', CategoryPage)
   },
 }
