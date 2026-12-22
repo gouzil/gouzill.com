@@ -68,7 +68,7 @@ pub fn max(x: u8, y: u8) -> u8
 
 函数主体与 Rust 基本一致。新增的 `ensures` 表达一个后置条件，返回值必须与数学定义 `specs.larger x y` 相等。
 
-在 `specs/Lib.antt` 中定义 larger（省略导入）。
+在 `specs/Lib.antt` 中定义 `larger`（省略导入）。
 
 ```text
 abbrev pub larger : ℕ → ℕ → ℕ
@@ -164,9 +164,11 @@ fn gap(a: u8, b: u8) -> u8 {
 
 Rattle 的一个重要特点是验证范围延伸到了编译产物〔1〕。
 
-![Rattle 验证与编译过程](./rattle-images/verification-flow.png)
+<div class="article-image-center">
+  <img src="./rattle-images/verification-flow.png" alt="Rattle 验证与编译过程" width="380">
+</div>
 
-合约被转换成关于 MIR（Mid-level Intermediate Representation，中间表示）的证明义务。MIR 具有完整的形式语义，而编译器的后端需要证明从 MIR 到 x86-64 Linux 可执行文件的转换保持语义。
+合约被转换成关于 MIR（中间表示）的证明义务。MIR 具有完整的形式语义，而编译器的后端需要证明从 MIR 到 x86-64 Linux 可执行文件的转换保持语义。
 
 因此，在信任前端、工具链和运行环境模型等前提下，可以将 MIR 上的正确性定理传递到实际编译出的程序字节。
 
@@ -177,7 +179,7 @@ Rattle 的一个重要特点是验证范围延伸到了编译产物〔1〕。
 - **小型表达式语言编译器**：以解释器作为规格，证明其产生的机器码在 Linux 模型上执行时，打印结果与解释器一致。
 - **zlib 解压库**：三个实现满足同一份约 500 行的规格，覆盖内联 AVX-512 汇编。整文件解压速度约为初步基准中 libdeflate 的 1.5 倍。
 - **光线追踪器**：从实数上的物理规格证明到浮点实现、SIMD 与多线程。
-- **数学证明**：AnTT 翻译并检查了 Lean Mathlib 中超过 23 万个定理，以及一份约 1.4 GB 的广义黎曼猜想证明项。后者尚未经过同行评审。
+- **数学证明**：项目报告已将 Lean Mathlib 中超过 23 万个定理翻译为 AnTT 并检查。此外，还将一份关于 Dirichlet L 函数的广义黎曼猜想 Lean 证明翻译为约 1.4 GB 的 AnTT 证明项。这个证明尚未经过同行评审，AnTT 的检查也依赖证明内核、命题定义与所选公理〔4〕。
 - **x86 模型**：可以启动 Linux，在四核上运行至 shell，并执行 GCC、Python、Java JIT、nginx 和 Doom 等程序。
 
 ## 能否渐进式引入证明？
@@ -221,4 +223,5 @@ Rattle 与 AnTT 目前均是研究预览，不维护、不接受贡献，也未�
 - 〔1〕[Rattle — 官方项目 README](https://github.com/anthropics/rattle)
 - 〔2〕[A guide to Rattle](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md)
 - 〔3〕[AnTT — 官方 README](https://github.com/anthropics/rattle/blob/main/antt/README.md)
+- 〔4〕[Mathlib and the Generalized Riemann Hypothesis in AnTT](https://github.com/anthropics/rattle/blob/main/antt/mathlib/README.md)
 - [Rattle threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md)
