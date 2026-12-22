@@ -1,6 +1,7 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
+import { onMounted, onBeforeUnmount, watch } from 'vue'
 import Comments from './components/Comments.vue'
 import MusicPlayer from './components/MusicPlayer.vue'
 import Live2DWidget from './components/Live2DWidget.vue'
@@ -10,7 +11,52 @@ import SiteAside from './components/SiteAside.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
 const { Layout } = DefaultTheme
-const { frontmatter } = useData()
+const { frontmatter, page } = useData()
+
+let readingKey = null
+let restoreFrame
+
+function saveReadingPosition() {
+  if (!readingKey) return
+  try {
+    localStorage.setItem(readingKey, String(window.scrollY))
+  } catch {
+    // Reading still works when browser storage is unavailable.
+  }
+}
+
+onMounted(() => {
+  watch(() => page.value.relativePath, (path) => {
+    readingKey = null
+    cancelAnimationFrame(restoreFrame)
+    if (!frontmatter.value.date) return
+
+    const key = `reading-position:${path}`
+    // Wait for VitePress to finish scrolling to the new page.
+    restoreFrame = requestAnimationFrame(() => {
+      if (!window.location.hash) {
+        try {
+          const position = Number(localStorage.getItem(key))
+          if (Number.isFinite(position) && position > 0) {
+            window.scrollTo(0, position)
+          }
+        } catch {
+          // Browser storage may be disabled.
+        }
+      }
+      readingKey = key
+    })
+  }, { immediate: true, flush: 'post' })
+
+  window.addEventListener('scroll', saveReadingPosition, { passive: true })
+  window.addEventListener('pagehide', saveReadingPosition)
+})
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(restoreFrame)
+  window.removeEventListener('scroll', saveReadingPosition)
+  window.removeEventListener('pagehide', saveReadingPosition)
+})
 </script>
 <template>
   <Layout>
