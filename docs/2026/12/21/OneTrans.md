@@ -34,8 +34,6 @@ OneTrans 将推荐系统中的行为序列建模与特征交互统一到一个 T
 - **V1**：Zhang 等，*OneTrans: Unified Feature Interaction and Sequence Modeling with One Transformer in Industrial Recommender*，arXiv:2510.26104（v3，2026-02-02），WWW 2026 已接收。字节跳动与南洋理工大学。[论文原文](https://arxiv.org/html/2510.26104v3)
 - **V2**：Cao 等，*OneTrans-V2: Unifying Retrieval, Pre-rank, and Fine-rank with One Transformer in Industrial Recommender*，arXiv:2609.28589（v1 2026-09-23，v2 2026-12-15），字节跳动。[论文原文](https://arxiv.org/html/2609.28589v2)
 
----
-
 ## 1. 推荐系统的级联架构
 
 打开电商 App 的首页时，系统要从上千万件商品里挑出十几件给你看。全量逐个细算太慢，所以工业推荐系统通常采用级联架构〔V1 §1；V2 §1〕：
@@ -47,8 +45,6 @@ OneTrans 将推荐系统中的行为序列建模与特征交互统一到一个 T
 候选商品不是随机给的，也不是把整个仓库都列出来，而是被前面几层一步步筛出来的。V1 实验数据集的规模可以感受一下量级：约 1020 万个商品、2790 万个用户、291 亿条曝光样本〔V1 表1〕。
 
 召回常用的“简单方法”，比如向量相似度检索、“买过 A 的人也买 B”，属于〔行业常识，论文未写〕。
-
----
 
 ## 2. OneTrans 是什么
 
@@ -82,8 +78,6 @@ OneTrans 的做法是：把行为序列和其他特征**都变成 token，排成
 原始特征 → embedding 查表 → tokenizer（S-tokens + NS-tokens）
         → 拼成 [S ; NS] → OneTrans Block × N → 用 NS-tokens 的输出接多任务塔 → CTR / CVR
 ```
-
----
 
 ## 3. 从特征到 token
 
@@ -188,8 +182,6 @@ NS-token 代表“这个用户、在这个场景下、看到这个候选商品�
 
 模型的预测单位是**一对（用户，候选商品）**，推理可以批量处理多个候选：S-tokens 是这个用户过去的行为，NS-tokens 是用户画像加这个待打分的商品〔V1 §3 式1、§3.5.1〕。比如用户刚看过手机：候选是耳机时，输出可能是 0.12；换成连衣裙，S 不变、NS 换掉，输出可能是 0.01〔示意〕。几百个候选都算完，再按分数排序。
 
----
-
 ## 4. OneTrans Block：混合参数化 + 因果注意力
 
 ### 4.1 混合参数化
@@ -209,8 +201,6 @@ NS-token 排在 S-token 后面，用标准因果掩码（每个 token 可访问�
 - **NS 侧**：每个 NS-token 能看到当前层输入中的全部 S-token，以及自身和排在它前面的 NS-token。底层保留完整历史，上层通过金字塔逐步汇集历史信息。
 
 最后只用 NS-token 的输出接预测头〔V1 §3.1、图2〕。消融实验里，把因果注意力换成全注意力，效果几乎不变〔V1 表3〕，但因果注意力可以支持后面的金字塔和 KV cache〔V1 §3.3.1〕。
-
----
 
 ## 5. 序列很长，怎么算得动
 
@@ -268,8 +258,6 @@ Attention 里每个 token 都会发出一个查询（Query）去看别的 token�
 
 - **系统效率对比**〔V1 表5〕：OneTrans-L 有 3.3 亿参数，推理 p99 延迟 13.2 ms；DCNv2+DIN 有 1000 万参数，延迟 13.6 ms。参数量均不计稀疏 embedding（§4.1.2），表 5 为系统效率对比，线上 A/B 使用另一套对照模型。
 - **线上 A/B**〔V1 表6〕：对照组是 RankMixer+Transformer。在 Feeds 场景里，click/u +7.737%、order/u +4.3510%、**gmv/u +5.6848%**、延迟 −3.91%；在 Mall 场景里，gmv/u +3.6696%。另外，冷启动商品的 order/u +13.59%〔V1 §4.6〕。摘要里写的“人均 GMV +5.68%”就是 Feeds 场景的这个数〔V1 摘要〕。
-
----
 
 ## 6. OneTrans-V2：把整条漏斗合进一个模型
 
@@ -482,8 +470,6 @@ V1 使用训练 TFLOPs，V2 使用推理 GFLOPs/请求，且两篇论文的离�
 | FFN | 混合参数化的 FFN〔V1 §3.3.2〕 | 稀疏 MoE〔V2 §4.3〕 |
 | 扩展方式 | 加宽、加深、加长序列〔V1 §4.5〕 | MoE + μP〔V2 §4.3〕 |
 | 线上收益 | gmv/u +5.68%（Feeds）〔V1 表6〕 | GMV/u +9.74%〔V2 §6.3〕 |
-
----
 
 ## 7. 待深入的问题
 
