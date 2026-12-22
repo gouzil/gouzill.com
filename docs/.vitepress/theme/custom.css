@@ -326,3 +326,5 @@ body, .VPApp { font-family: var(--site-font-family); }
 .site-footer a:hover { text-decoration: underline; }
 .article-image-center { text-align: center; }
 .article-image-center img { display: inline-block; max-width: 100%; }
+.medium-zoom-overlay { z-index: 100000; }
+.medium-zoom-image--opened { z-index: 100001; }

@@ -2,6 +2,7 @@
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
 import { onMounted, onBeforeUnmount, watch } from 'vue'
+import mediumZoom from 'medium-zoom'
 import Comments from './components/Comments.vue'
 import MusicPlayer from './components/MusicPlayer.vue'
 import Live2DWidget from './components/Live2DWidget.vue'
@@ -15,6 +16,14 @@ const { frontmatter, page } = useData()
 
 let readingKey = null
 let restoreFrame
+let imageZoom
+
+function zoomWithKeyboard(event) {
+  if ((event.key === 'Enter' || event.key === ' ') && imageZoom.getImages().includes(event.target)) {
+    event.preventDefault()
+    imageZoom.toggle({ target: event.target })
+  }
+}
 
 function saveReadingPosition() {
   if (!readingKey) return
@@ -26,10 +35,21 @@ function saveReadingPosition() {
 }
 
 onMounted(() => {
+  imageZoom = mediumZoom({ margin: 24, background: 'var(--vp-c-bg)' })
+  document.addEventListener('keydown', zoomWithKeyboard)
   watch(() => page.value.relativePath, (path) => {
+    imageZoom.detach()
     readingKey = null
     cancelAnimationFrame(restoreFrame)
     if (!frontmatter.value.date) return
+
+    const images = document.querySelectorAll('.VPDoc .vp-doc img:not(a img)')
+    for (const image of images) {
+      image.tabIndex = 0
+      image.setAttribute('role', 'button')
+      if (!image.alt) image.setAttribute('aria-label', '放大图片')
+    }
+    imageZoom.attach(images)
 
     const key = `reading-position:${path}`
     // Wait for VitePress to finish scrolling to the new page.
@@ -53,6 +73,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  imageZoom?.detach()
+  document.removeEventListener('keydown', zoomWithKeyboard)
   cancelAnimationFrame(restoreFrame)
   window.removeEventListener('scroll', saveReadingPosition)
   window.removeEventListener('pagehide', saveReadingPosition)
