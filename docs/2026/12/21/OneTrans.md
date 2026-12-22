@@ -10,6 +10,7 @@ categories:
   - 机器学习
 keywords: 'OneTrans, OneTrans-V2, Transformer, 推荐系统, 生成式召回'
 description: 从特征 Tokenizer、混合参数化、因果注意力与 KV Cache 出发，理解 OneTrans 如何统一精排，以及 OneTrans-V2 如何进一步统一召回、粗排和精排。
+cover: /images/onetrans-cover.webp
 ---
 
 OneTrans 将推荐系统中的行为序列建模与特征交互统一到一个 Transformer 中，OneTrans-V2 进一步将召回、粗排和精排纳入共享模型。本文沿着从输入特征、模型结构到训练与推理的顺序，整理两篇论文的技术要点和学习过程中的问题。
