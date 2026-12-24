@@ -22,7 +22,29 @@ export default defineConfig({
       { text: '关于', link: '/about/' },
       { text: 'RSS', link: '/atom.xml' },
     ],
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '搜索', buttonAriaLabel: '搜索文章' },
+          modal: {
+            backButtonTitle: '关闭搜索',
+            resetButtonTitle: '清空搜索',
+            displayDetails: '切换摘要显示',
+            noResultsText: '未找到匹配的内容：',
+            footer: {
+              navigateText: '切换',
+              navigateUpKeyAriaLabel: '上移',
+              navigateDownKeyAriaLabel: '下移',
+              selectText: '打开',
+              selectKeyAriaLabel: '回车',
+              closeText: '关闭',
+              closeKeyAriaLabel: '退出',
+            },
+          },
+        },
+      },
+    },
     outline: { level: [2, 3], label: '目录' },
     returnToTopLabel: '返回顶部',
     socialLinks: [{ icon: 'github', link: 'https://github.com/gouzil/gouzill.com' }],
