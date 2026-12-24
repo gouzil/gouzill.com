@@ -58,9 +58,7 @@ body {
   .VPContent:not(.is-home) .vp-doc { margin: 1rem .75rem 3rem; padding: 1.3rem 1rem; border-radius: 12px; }
   #live2dcanvas { display: none !important; }
 }
-.article-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--vp-c-divider); }
 .article-header h1 { margin: 1.25rem 0 .75rem; font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.2; }
-.article-cover { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; }
 .article-meta { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; color: var(--vp-c-text-2); font-size: .9rem; }
 .article-tags a { margin-left: .45rem; }
 .article-description { margin: 1rem 0 0; color: var(--vp-c-text-2); }
@@ -69,6 +67,8 @@ body {
 
 /* Butterfly-style site structure */
 .VPNav { position: absolute; top: 0; width: 100%; background: transparent !important; border-bottom: 0 !important; z-index: 30; }
+body:has(.article-header) .VPNav { backdrop-filter: none; }
+body:has(.article-header) .VPNavBarHamburger:not(.active) .container > span { background-color: currentColor; }
 body:has(.home-page) .VPNav *, body:has(.page-banner) .VPNav * { color: #fff !important; }
 body:has(.home-page) .VPNav .DocSearch, body:has(.page-banner) .VPNav .DocSearch { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
 .VPContent.is-home { display: none; }
@@ -125,16 +125,29 @@ body:has(.home-page) .VPNav .DocSearch, body:has(.page-banner) .VPNav .DocSearch
 /* Let article pages use the wider two-column width used by Butterfly. */
 .VPDoc .container, .VPDoc .content, .VPDoc .content-container { max-width: none !important; }
 .VPContent:not(.is-home) .vp-doc { max-width: 1170px; }
-.article-header { width: 100vw; margin-left: calc((1170px - 100vw) / 2); margin-top: -2.5rem; padding: 7rem max(3rem, calc((100vw - 1170px) / 2)) 2rem; border: 0; border-radius: 0; color: white; background: linear-gradient(110deg, rgba(18,107,151,.84), rgba(184,159,45,.84)), var(--article-cover); background-size: cover; background-position: center; }
+.article-header {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 7rem max(3rem, calc((100% - 1170px) / 2)) 2rem;
+  background:
+    linear-gradient(to bottom, #000a, #0008 64px, transparent 128px, #0009 260px, #000b),
+    var(--article-cover, none) center top / cover no-repeat #18344a;
+  text-shadow: 0 1px 4px #000;
+}
 .article-header h1 { color: white; font-size: 2.2rem; }
 .article-header .article-meta, .article-header .article-description { color: rgba(255,255,255,.92); }
 .article-header .article-tags a { color: white; }
-.article-header .article-cover { display: none; }
+.article-header + .container > .content { min-width: 0; }
 
 @media (max-width: 900px) {
   .home-layout, .archive-layout { grid-template-columns: 1fr; }
   .site-aside { display: none; }
-  .article-header { width: calc(100% + 2rem); margin-left: -1rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+  .article-header { padding-inline: 1.5rem; }
+  .article-header + .container > .aside { display: none !important; }
+}
+@media (max-width: 767px) {
+  .article-header { margin-inline: -24px; }
 }
 @media (max-width: 600px) {
   .home-post-card { grid-template-columns: 1fr; }
@@ -146,10 +159,8 @@ body:has(.home-page) .VPNav .DocSearch, body:has(.page-banner) .VPNav .DocSearch
 .VPDoc .content, .VPDoc .content-container { max-width: 866px !important; }
 .VPDoc .aside { width: 290px !important; }
 .VPDoc .VPDocAsideOutline { display: none; }
-.article-header { margin-left: calc(50% - 50vw); }
 .VPNav { position: absolute !important; top: 0; }
 .VPContent:not(.is-home), .VPDoc { padding-top: 0 !important; }
-.article-header { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
 .VPLocalNav { display: none !important; }
 @media (min-width: 768px) {
   .VPDoc .aside { display: block !important; flex: 0 0 290px; width: 290px !important; padding-left: 1rem; }
@@ -157,18 +168,9 @@ body:has(.home-page) .VPNav .DocSearch, body:has(.page-banner) .VPNav .DocSearch
   .VPDoc .aside-curtain { display: none; }
 }
 @media (min-width: 768px) {
-  .article-header { width: calc(100% + 64px); margin-left: -32px; }
-  .VPDoc .aside .site-aside { margin-top: 300px; }
-}
-.article-header { position: relative; isolation: isolate; background: transparent; }
-.article-header::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(110deg, rgba(18,107,151,.84), rgba(184,159,45,.84)), var(--article-cover); background-size: cover; background-position: center; }
-@media (min-width: 768px) {
+  .VPDoc:not(:has(> .article-header)) .aside .site-aside { margin-top: 300px; }
   .VPDoc .container { padding-left: 16px !important; padding-right: 16px !important; }
   .VPDoc .content-container { padding-left: 0 !important; padding-right: 0 !important; }
-}
-.article-header::before { left: calc(50% + (100vw - 100%) / 2); }
-@media (min-width: 768px) {
-  .article-header::before { left: calc(50% + (100vw - 100%) / 2 - 39px); }
 }
 /* Keep the home hero content below the overlay navigation. */
 .home-banner > * { transform: translateY(64px); }
@@ -189,7 +191,6 @@ body:has(.home-page) .VPNav .DocSearch, body:has(.page-banner) .VPNav .DocSearch
 .aside-list-card > a span { color: var(--vp-c-text-3); }
 .tag-cloud > a { display: inline-flex; margin: .2rem .3rem .2rem 0; padding: .18rem .45rem; border-radius: 4px; background: var(--vp-c-bg-alt); }
 .web-info p { margin: .25rem 0; color: var(--vp-c-text-2); font-size: .9rem; }
-.article-header { margin-top: 0; }
 /* Use the same Font Awesome family as Butterfly instead of placeholder glyphs. */
 .VPNavBarMenu .VPNavBarMenuLink:nth-child(1)::before { content: '\f015'; }
 .VPNavBarMenu .VPNavBarMenuLink:nth-child(2)::before { content: '\f03a'; }
@@ -266,22 +267,9 @@ body, .VPApp { font-family: var(--site-font-family); }
 .post-cover-link img { height: var(--site-card-height); min-height: var(--site-card-height); }
 .VPDoc .container { max-width: var(--site-content-width) !important; }
 .VPDoc .aside { width: var(--site-aside-width) !important; min-width: var(--site-aside-width) !important; max-width: var(--site-aside-width) !important; }
-@media (min-width: 768px) {
-  .article-header {
-    width: 100vw !important;
-    margin-left: 0 !important;
-    left: calc(50% + var(--site-aside-width) / 2);
-    transform: translateX(-50%);
-    background: linear-gradient(110deg, rgba(18,107,151,.84), rgba(184,159,45,.84)), var(--article-cover) !important;
-    background-size: cover;
-    background-position: center;
-  }
-  .article-header::before { display: none; }
-}
-@media (min-width: 768px) {
-  .article-header { background-repeat: no-repeat !important; }
-}
 @media (min-width: 901px) {
+  .article-header + .container { display: flex; }
+  .article-header + .container .aside-container { padding-top: 12px; }
   .VPDoc .aside {
     flex: 0 0 calc(var(--site-aside-width) + 16px) !important;
     width: calc(var(--site-aside-width) + 16px) !important;
@@ -311,7 +299,7 @@ body, .VPApp { font-family: var(--site-font-family); }
 .selected-tag-posts { margin-top: 2rem; border-top: 1px solid var(--vp-c-divider); }
 .selected-tag-posts h2 { margin-top: 1rem; }
 @media (min-width: 901px) {
-  .generic-page-banner, .article-header { left: calc(50% + var(--site-aside-width) / 2 + 8px); }
+  .generic-page-banner { left: calc(50% + var(--site-aside-width) / 2 + 8px); }
 }
 @media (max-width: 900px) {
   .generic-page-banner { left: 50%; transform: translateX(-50%); }

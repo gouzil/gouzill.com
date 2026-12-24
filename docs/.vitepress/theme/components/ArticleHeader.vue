@@ -13,7 +13,6 @@ const categories = computed(() => Array.isArray(frontmatter.value.categories) ? 
 </script>
 <template>
   <header v-if="post" class="article-header page-banner" :style="frontmatter.cover ? { '--article-cover': `url(${frontmatter.cover})` } : {}">
-    <img v-if="frontmatter.cover" class="article-cover" :src="frontmatter.cover" alt="" loading="lazy">
     <h1>{{ frontmatter.title }}</h1>
     <div class="article-meta">
       <time :datetime="String(frontmatter.date)">{{ dateLabel }}</time>
