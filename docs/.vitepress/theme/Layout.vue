@@ -85,9 +85,11 @@ onBeforeUnmount(() => {
     <template #aside-top>
       <SiteAside />
     </template>
-    <template #doc-before>
+    <template #doc-top>
       <ArticleHeader v-if="frontmatter.date" />
-      <PageHeader v-else />
+    </template>
+    <template #doc-before>
+      <PageHeader v-if="!frontmatter.date" />
     </template>
     <template #doc-after>
       <Comments v-if="frontmatter.comments !== false" />
