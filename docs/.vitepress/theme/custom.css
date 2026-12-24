@@ -154,6 +154,7 @@ body:has(.home-page) .VPNav .DocSearch, body:has(.page-banner) .VPNav .DocSearch
 @media (min-width: 768px) {
   .VPDoc .aside { display: block !important; flex: 0 0 290px; width: 290px !important; padding-left: 1rem; }
   .VPDoc .aside-container { position: sticky; top: 1.5rem; }
+  .VPDoc .aside-curtain { display: none; }
 }
 @media (min-width: 768px) {
   .article-header { width: calc(100% + 64px); margin-left: -32px; }
