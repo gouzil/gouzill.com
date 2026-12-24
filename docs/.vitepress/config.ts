@@ -5,6 +5,7 @@ export default defineConfig({
   description: '哪有什么岁月静好，只是有人为你负重前行',
   lang: 'zh-CN',
   cleanUrls: true,
+  scrollOffset: { selector: ['.VPLocalNav:not(.empty)', '.VPNav'], padding: 16 },
   lastUpdated: true,
   head: [
     ['link', { rel: 'icon', href: 'https://avatars.githubusercontent.com/u/66515297?v=4' }],
@@ -23,6 +24,7 @@ export default defineConfig({
     ],
     search: { provider: 'local' },
     outline: { level: [2, 3], label: '目录' },
+    returnToTopLabel: '返回顶部',
     socialLinks: [{ icon: 'github', link: 'https://github.com/gouzil/gouzill.com' }],
   },
 })
